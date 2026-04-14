@@ -151,11 +151,11 @@ function analyzeImageQuality(
     faceCenterY >= 0.18 &&
     faceCenterY <= 0.78;
   const passes =
-    brightness >= 90 &&
-    sharpness >= 18 &&
-    faceCoverage >= 0.05 &&
-    boxWidth >= width * 0.18 &&
-    centered;
+    brightness >= 40 &&   // was 90
+    sharpness >= 5 &&     // was 18
+    faceCoverage >= 0.02 && // was 0.05
+    boxWidth >= width * 0.08 && // was 0.18
+  centered;
 
   return {
     brightness: Number(brightness.toFixed(2)),

@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
-    "server": "node server/index.js",
+    "server": "node --env-file=.env server/index.js",
     "start": "npm run server"
   },
   "dependencies": {

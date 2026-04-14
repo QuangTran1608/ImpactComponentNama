@@ -71,6 +71,8 @@ export async function generateRetailProfile({ captureImage, captureMetadata, per
   const model = process.env.LLM_MODEL;
   const apiUrl = process.env.LLM_API_URL || 'https://api.openai.com/v1/chat/completions';
 
+  console.log('LLM config:', { url: apiUrl, model, keyPrefix: apiKey?.slice(0, 10), keyLength: apiKey?.length });
+
   if (!apiKey || !model) {
     throw new Error('Missing LLM_API_KEY or LLM_MODEL for person profiling.');
   }
@@ -132,11 +134,18 @@ Session id: ${personSessionId}`;
         },
       ],
       temperature: 0.2,
-      response_format: { type: 'json_object' },
+      ...(apiUrl.includes('openai.com') && { response_format: { type: 'json_object' } }),
     }),
   });
 
   if (!response.ok) {
+    const errorBody = await response.json().catch(() => null);
+    console.error('LLM request failed:', {
+      status: response.status,
+      url: apiUrl,
+      model,
+      error: errorBody,
+    });
     throw new Error(`LLM request failed with status ${response.status}.`);
   }
 
