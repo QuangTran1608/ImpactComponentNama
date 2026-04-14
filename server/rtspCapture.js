@@ -10,7 +10,7 @@ const __dirname = path.dirname(__filename);
 ffmpeg.setFfmpegPath(ffmpegPath.path);
 
 const CAPTURE_DIR = path.join(__dirname, 'captures');
-const RTSP_STREAM_URL = 'rtsp://192.168.1.192:554/stream/main';
+const RTSP_STREAM_URL = 'rtsp://admin:lauretta123456!@192.168.1.187:554/unicast/c8/s1/live';
 
 if (!fs.existsSync(CAPTURE_DIR)) {
   fs.mkdirSync(CAPTURE_DIR, { recursive: true });
